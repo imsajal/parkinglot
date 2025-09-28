@@ -1,0 +1,70 @@
+
+User should be able to get parking spot ticket with checked in time (based on vehicle type)
+User should be able able to checkout vehicle and get price ()
+
+
+Ticket
+- id
+- checkinTime
+- checkOutTime
+- floorNumber
+- slotNo
+- vehicleType
+- vehicleNUmber
+- payemntStatus (pending, paid)
+
+vehicleType enum
+
+bike, Car
+
+floor
+
+number
+id
+map<string, slots>
+
+
+slot
+status (avialble, occupied)
+id
+number
+type
+
+
+
+parkingLotEngine
+slotService
+TicketService
+
+
+Ticket parkVehicle(vehicletype, number)
+Amount unparkVehicle(ticketID)
+
+
+TicketService
+generateTicket(slot, vehicle);
+
+
+slotService
+addSlots(floor)
+getFreeSlot(vehicleType)
+
+linear
+roundRobin with floorQueue
+
+
+
+paymentService
+paymentService(ticketId)
+boolean payTicket(ticketId)
+
+// add gate service
+
+// steps
+1. Write the user flows
+2. create entitties with map for nested ones
+3. try to create interface for each enitity - add map of respective enitity in its service impl and provide methods to update it
+3.1 for strategy have interface impement it and add strategyfcatory get strategy based on type and call concrete class
+4. have some engine class if reruired to manage all above service classes or call the parent service class only that would have dependency on other classes
+
+IMP have interface for each of the class
